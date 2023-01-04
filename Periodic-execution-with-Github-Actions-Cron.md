@@ -12,15 +12,13 @@ If you run a high-profile account or are at risk of abuse please do not use Gith
 1. Run `mastodon-twitter-sync` locally at least one time so that your `mastodon-twitter-sync.toml` configuration file is populated with your API keys.
 2. Create a public Github repository with the name `<USERNAME>/mts-cron`. Example: <https://github.com/klausi/mts-cron>
 3. Create a new Github environment with the name "Cron" at `https://github.com/<USERNAME>/mts-cron/settings/environments/new`
-![Screenshot of the Github UI for adding a new environment](../images/github-new-environment.png)
+![Screenshot of the Github UI for adding a new environment](https://user-images.githubusercontent.com/213229/210547137-7d3138f9-2df1-4214-ab4f-23eb2daca8c9.png)
 4. Generate a secure passphrase that will be used to decrypt your settings in the Github Actions environment. Example:
-
 ```
 pwgen 30
 ```
-
 5. Add a `GPG_PASSPHRASE` secret to the Cron environment. Paste your generated passphrase from the previous step as value.
-![Screenshot of the Github UI for setting the GPG passphrase](../images/github-gpg-passphrase.png)
+![Screenshot of the Github UI for setting the GPG passphrase](https://user-images.githubusercontent.com/213229/210547292-c46effde-7e57-4575-87cd-64f586588c4b.png)
 6. Clone your new repository and copy the contents of the `github-cron` folder in the `mastodon-twitter-sync` repository to your checkout. Example:
 
 ```
