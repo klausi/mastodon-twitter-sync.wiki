@@ -20,16 +20,24 @@ pwgen 30
 5. Add a `GPG_PASSPHRASE` secret to the Cron environment. Paste your generated passphrase from the previous step as value.
 ![Screenshot of the Github UI for setting the GPG passphrase](https://user-images.githubusercontent.com/213229/210547292-c46effde-7e57-4575-87cd-64f586588c4b.png)
 6. Clone your new repository and copy the contents of the `github-cron` folder in the `mastodon-twitter-sync` repository to your checkout. Example:
-
 ```
 git clone git@github.com:<USERNAME>/mts-cron.git
 cd mts-cron
 cp -r /path/to/mastodon-twitter-sync/github-cron/* .
 ```
-
 7. Encrypt your `mastodon-twitter-sync.toml` configuration file with GPG using the generated secure passphrase. Example:
-
 ```
 gpg -c --cipher-algo AES256 /path/to/mastodon-twitter-sync/mastodon-twitter-sync.toml
-
+cp /path/to/mastodon-twitter-sync/mastodon-twitter-sync.toml.gpg .
 ```
+8. Commit and push the 3 files to your mts-cron repository:
+  * `mastodon-twitter-sync.toml.gpg`
+  * `cache-cleanup.sh`
+  * `.github/workflows/sync.yml`
+```
+git add .
+git commit -m "Initial commit of Github Actions workflow and settings"
+git push origin main
+```
+9. Trigger the execution of `mastodon-twitter-sync` manually in the Github Actions user interface to see if it runs through successfully. Click the "Run workflow" button.
+![Screenshot of the Github Actions manual trigger](https://user-images.githubusercontent.com/213229/210549550-d8b1ab7d-b3de-411e-b808-79c58cd78191.png)
