@@ -23,7 +23,7 @@ pwgen 30
 ```
 git clone git@github.com:<USERNAME>/mts-cron.git
 cd mts-cron
-cp -r /path/to/mastodon-twitter-sync/github-cron/* .
+cp -r /path/to/mastodon-twitter-sync/github-cron/. .
 ```
 7. Encrypt your `mastodon-twitter-sync.toml` configuration file with GPG using the generated secure passphrase. Example:
 ```
